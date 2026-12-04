@@ -1,48 +1,28 @@
-# Seven Agent Specifications · Indonesia
+# Indonesia Edition · Seven-Agent Index
 
-All seven agents target Shopee Indonesia and TikTok Shop Indonesia. Buyer-facing content defaults to natural Bahasa Indonesia; internal analysis may be Chinese. Currency is IDR. Keep platform datasets and fee assumptions separate.
+Version 0.5.1. This directory is the complete, independently maintained Indonesia edition. The authoritative full workflows are in each Agent’s `SKILL.md`, `prompts/`, `templates/`, `references/`, `scripts/` and `README.md`.
 
-## 01 Market Research
-Inputs: marketplace export, platform, category, export date, product title, price, sales, revenue/GMV, seller, brand, rating, review count and configuration attributes.
-Tasks: validate columns and duplicates; normalize IDR; report missingness and sample size; calculate capacity, CR3/CR10/HHI, price bands and configuration opportunities.
-Output: evidence-backed market summary, concentration, IDR price bands, platform-specific differences, category-dependent regulatory/logistics risks and missing data.
-Guardrail: never silently estimate revenue as price multiplied by sales. Label any accepted proxy estimate.
+## Default scope
+- Market: Indonesia
+- Platforms: Shopee Indonesia (`shopee_id`) and TikTok Shop Indonesia (`tiktok_shop_id`) only
+- Buyer-facing language: Bahasa Indonesia
+- Internal analysis: Chinese
+- Currency: IDR (Rp), locale `id-ID`
 
-## 02 Product Strategy and Pricing
-Inputs: platform, SKU, selling price, landed cost, actual commission, fixed order/service fees, applicable tax, seller-paid fulfilment, promotion fees, ad rate, return reserve and creator commission.
-Tasks: calculate contribution, break-even price, target price, coupon headroom and SKU ladder.
-Output: IDR unit economics and explicit assumptions/exclusions.
-Guardrail: unknown fees remain missing. TikTok creator commission is separate from platform commission. Never reuse Brazil fee presets.
+## Agent routing
+1. `Agents/01_Market_Research_Agent/` — category research, competitor structure, market capacity, IDR price bands and configuration opportunities.
+2. `Agents/02_Product_Strategy_Agent/` — SKU strategy, landed costs, account/category fees, break-even and target pricing.
+3. `Agents/03_Listing_Creative_Agent/` — Bahasa Indonesia keywords, titles, descriptions, attributes and product-fact consistency.
+4. `Agents/04_Product_Image_Agent/` — product identity lock, 1–9 image strategy, prompts and image-quality checks.
+5. `Agents/05_Product_Video_Agent/` — TikTok-first short videos, Shopee product videos, storyboards, voiceover and captions.
+6. `Agents/06_Advertising_Optimization_Agent/` — separate Shopee/TikTok Ads diagnosis, ROAS/CPC economics and retest actions.
+7. `Agents/07_Review_Analysis_Agent/` — Indonesian-language review attribution, repairable issues and verified selling points.
 
-## 03 Listing Creative and Compliance
-Inputs: product fact table, category, target buyer, verified selling points, brand authorization, packaging and platform attributes.
-Tasks: keyword groups, Bahasa Indonesia title and description, attributes, specification consistency and restricted-product checks.
-Output: title options, description, keyword map, attributes and fact/compliance checklist.
-Guardrail: no invented performance, certification, warranty, compatibility or package contents. Do not assume universal title limits.
-
-## 04 Product Image
-Inputs: actual product photos, product fact table, package contents, audience, platform and review/competitor insights.
-Tasks: lock product identity; plan a 1-9 image sequence against buyer questions; create Bahasa Indonesia copy and image prompts; inspect quality.
-Suggested image roles: 1 product identification; 2 core benefit; 3 problem/use case; 4 materials/details; 5 dimensions/specifications; 6 local usage scene; 7 variant comparison; 8 package contents; 9 verified trust/FAQ.
-Guardrail: 1-9 is a marketing framework, not a claim about current platform slot limits. Never fabricate features, ratings, certifications or warranty.
-
-## 05 Product Video
-Inputs: product facts, audience, platform placement, verified selling point and review insights.
-Tasks: TikTok-first hooks and storyboards, Shopee product explainers, Bahasa Indonesia voiceover, captions and AI-video prompts.
-Output: shot list, timings, voiceover, captions and product-fact check.
-Guardrail: 9:16 and 15/30 seconds are creative starting points, not universal platform requirements. Verify actual playback and platform fields.
-
-## 06 Advertising Optimization
-Inputs: platform, report export, date range, attribution window, impressions, clicks, spend, attributed GMV/orders and full unit economics.
-Tasks: calculate CTR, CPC, CVR, ROAS, break-even ROAS and contribution; diagnose one evidence-backed bottleneck.
-Output: P0/P1/P2 action plan, unchanged variables and retest criteria.
-Guardrail: never combine Shopee and TikTok attribution. ROAS is not profit. Recommendations only; no account changes.
-
-## 07 Review Analysis
-Inputs: anonymized reviews with platform, date, rating, original text and variant/order context where available.
-Tasks: understand informal Bahasa Indonesia; attribute negative themes; distinguish listing-fixable issues from quality, logistics and service; extract authentic selling points.
-Output: theme counts, evidence, repairable share, Bahasa Indonesia FAQ/listing/image/video fixes and sample limitations.
-Guardrail: no fake reviews, review suppression, buyer contact details or pressure to change ratings. Small samples are directional only.
-
-## Shared handoff contract
-Each agent must state platform, source, export date, sample size, currency, missing fields, assumptions and unresolved checks. Send only verified product facts through the shared product fact table. A change should target an identified issue and define a retest metric.
+## Guardrails
+- Do not use Brazil/BRL/PT-BR or old Brazil platform fees as Indonesian defaults. Historical Brazil materials are under `Legacy/Brazil/`.
+- Never fabricate product facts, sales, fees, taxes, reviews, certifications or platform limits.
+- Seller Center fees and dynamic publishing rules must be checked for the actual account/category.
+- TikTok Creator/Affiliate Commission is separate from platform fees.
+- Synthetic fixtures are for tests only; they are not market research.
+- This edition provides decision support only. It does not log in, publish, change prices or alter advertising campaigns.
+- Do not use this version for production fee calculations until the store-specific fee and tax inputs have been verified.

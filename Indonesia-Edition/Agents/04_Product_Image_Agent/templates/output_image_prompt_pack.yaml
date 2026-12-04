@@ -1,0 +1,50 @@
+# Indonesia image prompt pack. Platform-specific technical limits remain unverified until copied from Seller Center.
+product:
+  name: ""
+  platform: "shopee_id" # shopee_id | tiktok_shop_id
+  market: "Indonesia"
+  buyer_language: "Bahasa Indonesia"
+  identity_lock:
+    type: ""
+    shape: ""
+    colour: ""
+    logo_text: ""
+    material: ""
+    dimensions: ""
+    ports_buttons: ""
+    included_accessories: []
+    must_not_change: []
+
+platform_fields:
+  image_count: null
+  pixel_dimensions: null
+  aspect_ratio: null
+  max_file_size_mb: null
+  text_overlay_rule: "verify in current Seller Center"
+  checked_on: null
+
+image_plan:
+  - slot: 1
+    purpose: "product identity"
+    buyer_question: "What is this product?"
+    core_message: ""
+    composition: ""
+    bahasa_indonesia_copy: ""
+    evidence: ""
+    negative_prompt: "no altered logo, no extra accessories, no invented claims"
+  - slot: 2
+    purpose: "verified core benefit"
+    buyer_question: "Why should I consider it?"
+    core_message: ""
+    composition: ""
+    bahasa_indonesia_copy: ""
+    evidence: ""
+    negative_prompt: "no unsupported performance claims"
+
+quality_review:
+  product_identity_match: null
+  spec_table_match: null
+  package_contents_match: null
+  bahasa_indonesia_reviewed: null
+  platform_fields_verified: null
+  ai_content_disclosure_checked: null
