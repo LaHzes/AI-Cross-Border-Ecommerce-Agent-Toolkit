@@ -1,0 +1,37 @@
+video_pack:
+  platform: "tiktok_shop_id" # tiktok_shop_id | shopee_id
+  market: "Indonesia"
+  buyer_language: "Bahasa Indonesia"
+  creative_test_length_seconds: 15 # creative choice, not a platform requirement
+  aspect_ratio: "9:16" # common mobile-first starting point; verify actual placement
+  product_name: ""
+  main_selling_point: ""
+  spec_table: {}
+
+voiceover:
+  text_bahasa_indonesia: ""
+  voice_style: ""
+  calibrated_words_per_second: null
+  actual_playback_checked: false
+  notes: "Default timing estimate is generic; calibrate with actual TTS/human playback."
+
+storyboard:
+  - time_range: "00:00-00:03"
+    shot: ""
+    product_action: ""
+    on_screen_text_id: ""
+    voiceover_id: ""
+    evidence: ""
+
+captions:
+  language: "Bahasa Indonesia"
+  text: []
+
+rights_and_compliance:
+  music_licensed: false
+  voice_licensed_or_authorized: false
+  visual_assets_licensed: false
+  creator_commercial_disclosure_required: null
+  creator_commercial_disclosure_included: false
+  product_claims_checked_against_spec_table: false
+  platform_upload_fields_verified: false
