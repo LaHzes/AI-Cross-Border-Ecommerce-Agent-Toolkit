@@ -16,6 +16,21 @@ Plan image sequences around buyer questions and preserve product identity across
 
 The sequence is a creative framework, not an upload-slot limit. Use only the slots needed by the product and current platform field.
 
+## Shampoo-specific 9-image rules
+
+For shampoo and rinse-off hair cleansers, follow the dedicated [Shampoo 9-Image Main Gallery Framework](references/shampoo-9-image-framework.md). Its approved sequence is:
+
+1. Product and brand hero
+2. Oily-scalp / limp-hair problem and solution
+3. Verified three-layer technology or formula mechanism
+4. Ingredient value
+5. Fragrance structure and experience
+6. Brand, formula and R&D story (evidence-gated)
+7. Texture and foam
+8. How to use
+9. Target users and lifestyle
+
+The bottle does not need to appear in every image. Use an independent visual subject and a distinct composition for each slot; do not force all SKU sizes or packaging details into the main gallery.
 ## Quick start
 
 ```bash

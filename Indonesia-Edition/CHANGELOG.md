@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased · Shampoo 9-image framework · 2026-12-06
+
+- Added a reusable shampoo-specific nine-image main-gallery playbook for Indonesia: product/brand hero, oil-control problem/solution, verified three-layer formula mechanism, ingredient value, fragrance experience, brand/formula/R&D story, texture/foam, usage and target-user lifestyle.
+- Added evidence gates for formula technology, INCI/ingredients, fragrance notes, R&D provenance and cosmetic efficacy claims.
+- Required independent visual subjects and distinct compositions; the product bottle and all SKU sizes are not forced into every image.
+- Preserved the generic 1–9 framework for non-shampoo products and kept the shampoo sequence as a category-specific route.
+- Based the bibi reference notes on the supplied visual set without treating artwork text as verified product evidence.
+
+
 ## 0.5.1 · Complete Indonesia Edition import · 2026-12-04
 
 - Integrated the complete seven-agent prompts, Skills, templates, scripts, references and synthetic fixtures into the independently maintained Indonesia Edition.
