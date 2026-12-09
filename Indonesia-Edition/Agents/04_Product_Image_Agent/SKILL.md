@@ -2,7 +2,7 @@
 name: sop-ecom-image-id
 description: Product image planning and quality inspection for Shopee Indonesia and TikTok Shop Indonesia. Lock product identity, map a 1–9 image sequence to buyer questions, write Bahasa Indonesia image copy and create generation prompts.
 metadata:
-  version: 0.5.1
+  version: 0.5.2
   market: Indonesia
   platforms: shopee_id, tiktok_shop_id
   locale: id-ID
@@ -14,9 +14,20 @@ metadata:
 
 Plan images to support the buyer's decision sequence, not to fill nine slots. The 1–9 image framework is a creative planning model, not a claim about either platform's current upload-slot limit.
 
+## Default human photography standard
+
+**Default: every human character in a generated image must look like a real person photographed by a camera. Anime, manga, cartoon, illustrated, cel-shaded, doll-like or CGI human characters are prohibited unless the user explicitly requests that style in the prompt for the current asset.**
+
+- A reference image that happens to contain an anime/cartoon character, an old project asset, or an earlier conversation does not by itself authorize anime output.
+- If the intended human style is unclear, use photorealistic commercial photography. Ask only when the user gives conflicting instructions.
+- Infographic icons, diagrams and non-human decorative illustrations may remain graphic/vector elements; any depicted person defaults to photorealistic.
+- Do not carry an explicit anime exception from one asset into later assets. It applies only to the asset the user specified.
+
+Follow [references/human-photography-standard.md](references/human-photography-standard.md) for prompt wording, realism cues, negative prompts and final inspection.
+
 ## Product identity lock
 
-Record the actual product type, shape, color, logo/text, materials, dimensions, ports/buttons, included accessories and features that must not change. Reuse these constraints in every image prompt to prevent product drift.
+Record the actual product type, shape, color, logo/text, materials, dimensions, ports/buttons, included accessories and features that must not change. Reuse these constraints in every image prompt to prevent product drift. Use the supplied real product photograph as a locked visual layer whenever exact packaging fidelity matters; do not ask the image model to redraw logos, labels or product geometry.
 
 ## Suggested image sequence
 
@@ -37,6 +48,7 @@ Choose only the slots that answer real buyer questions. Do not invent certificat
 When the product is shampoo or a closely related rinse-off hair cleanser, use [references/shampoo-9-image-framework.md](references/shampoo-9-image-framework.md) as the category-specific sequence. The approved order is: hero/brand → oil-control problem and solution → verified three-layer technology → ingredient value → fragrance experience → brand/formula/R&D story → texture/foam → usage → target user/lifestyle.
 
 This playbook overrides the generic slot mapping for shampoo only. Keep each image's subject and composition distinct; the product pack is not required in every image. Gate every formula, ingredient, fragrance, R&D and performance claim on source evidence.
+
 ## Platform adaptation
 
 - **Shopee Indonesia:** use clear, accurate images that match the product name and description. Community rules prohibit misleading images and off-platform contact/transaction guidance. Do not assume a white background, text overlay allowance, nine-image limit, pixel threshold or 2 MB limit without checking Seller Center.

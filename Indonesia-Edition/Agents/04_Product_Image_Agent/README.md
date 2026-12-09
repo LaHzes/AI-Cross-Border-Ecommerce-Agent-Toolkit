@@ -2,6 +2,12 @@
 
 Plan image sequences around buyer questions and preserve product identity across generated images.
 
+## Default human visual rule
+
+Human characters must default to **photorealistic real-person commercial photography**. Anime, manga, cartoon, illustration, cel-shading, doll-like or CGI human characters are prohibited unless the user explicitly requests that style in the prompt for the current asset. A reference image containing an anime character is not, by itself, permission to reproduce that style.
+
+Use [Human Photography Standard](references/human-photography-standard.md) for natural skin and hair texture, realistic expressions, camera/lighting cues, negative prompts and the final realism checklist. Vector icons and non-human decorative graphics are allowed; people are photorealistic by default.
+
 ## 1–9 image planning
 
 1. Product identification.
@@ -31,6 +37,7 @@ For shampoo and rinse-off hair cleansers, follow the dedicated [Shampoo 9-Image 
 9. Target users and lifestyle
 
 The bottle does not need to appear in every image. Use an independent visual subject and a distinct composition for each slot; do not force all SKU sizes or packaging details into the main gallery.
+
 ## Quick start
 
 ```bash

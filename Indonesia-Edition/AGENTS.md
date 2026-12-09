@@ -26,3 +26,10 @@ Version 0.5.1. This directory is the complete, independently maintained Indonesi
 - Synthetic fixtures are for tests only; they are not market research.
 - This edition provides decision support only. It does not log in, publish, change prices or alter advertising campaigns.
 - Do not use this version for production fee calculations until the store-specific fee and tax inputs have been verified.
+
+## Human visual generation default
+- Across Indonesia Edition image and video prompts, every human character defaults to photorealistic real-person photography.
+- Anime, manga, cartoon, illustrated, cel-shaded, chibi, doll-like or CGI human characters are prohibited unless the user explicitly requests that style in the prompt for the current asset.
+- A reference image that merely contains anime/cartoon art, or historical project context, is not explicit authorization. If ambiguous, default to photorealistic humans; ask only if the user gives conflicting instructions.
+- A one-asset exception does not carry forward to subsequent assets.
+- Follow `Agents/04_Product_Image_Agent/references/human-photography-standard.md` for positive/negative prompt cues and quality inspection.
