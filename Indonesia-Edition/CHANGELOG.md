@@ -37,6 +37,7 @@
 
 ---
 
+
 ## Previous releases · Pre-Indonesia Edition
 
 以下为迁移前的历史记录；其中巴西市场费率、平台规则和示例仅保留作版本溯源。
@@ -80,9 +81,232 @@
 
 | 文件 | 内容 |
 |---|---|
-| `Agents/01_Market_Research_Agent/scripts/shaduola_parser.py` | 采集并标准化竞品数据 |
-| `Agents/01_Market_Research_Agent/scripts/market_metrics.py` | 计算市场指标 |
-| `Agents/01_Market_Research_Agent/templates/market_research_output.md` | 市场报告输出模板 |
+| `scripts/shaduola_parser.py` | 格式标准化：货币符号 / 千分位 / 欧式小数 / 中文数量单位 / 空值标记 / 日期 → 统一 JSON；列名模糊匹配 + `--mapping` 手动指定；`--profile` 只看识别结果 |
+| `scripts/market_metrics.py` | 指标计算：市场容量 / 品牌与卖家集中度（CR3·CR10·HHI）/ 价格分箱 + **波谷检测** / 配置交叉表（四维判断） |
+| `scripts/make_sample.py` | 生成带脏数据的样本，让使用者一 clone 就能跑通 |
+| `scripts/README.md` | 用法 + 算法说明（含为什么不做平滑） |
+| `samples/` | 样本 CSV + 标准化 JSON + 指标报告（含**预期结果表**，用于验证环境） |
+| `prompts/00_system.md` | 角色 + SOP 判断阈值 + M1–M5 合规守卫 |
+| `prompts/01_category_precheck.md` | SOP 1.1 前置判断（含高风险类目的**利润承载力检验**） |
+| `prompts/02_market_analysis.md` | SOP 1.2–1.6（容量 / 集中度 / 价格带 / 配置 / 竞品） |
+| `templates/` | input_category_research · output_market_analysis |
+| `examples/patinete_eletrico_market.md` | 可复现案例（三条命令核对每个数字） |
+
+**四个核心设计**：
+
+1. **能算的别让模型猜** —— 集中度/分箱/交叉表是确定性计算，交脚本；Agent 只解读"这些数字意味着什么"
+2. **波谷检测不平滑** —— 3 点滑动平均会抹掉陡峭波谷（样本里 `799→618→1120` 的波谷被平均成 `639→846→912`，波谷消失）
+3. **前置判断能叫停** —— SOP 1.1 说"没有供应链/售后能力/价格优势，即使市场好也不一定适合做"，所以判定不通过时**停止，不做下游分析**
+4. **CR-n 的陷阱自动提示** —— 主体数 ≤ n 时 CR-n 恒为 100%，脚本自动提示改用 CR3 与 HHI
+
+#### `Agents/02_Product_Strategy_Agent`
+
+| 文件 | 内容 |
+|---|---|
+| `prompts/00_system.md` | 角色 + 定价与 SKU 规则 + S1–S5 合规守卫 |
+| `prompts/01_product_decision.md` | SOP 1.7 + 3.1：定位 / 配置 / **主推卖点收敛（唯一）** / 风险规避 / 上架前 8 问 |
+| `prompts/02_pricing_and_sku.md` | SOP 1.9 + 3.2：定价公式 + 逐 SKU 验算 + SKU 四角色 + 优惠券设计 + 盈亏线 |
+| `templates/` | input_strategy_brief · output_product_requirement |
+| `examples/patinete_eletrico_strategy.md` | 完整案例（接 01 的输出） |
+
+**三个核心设计**：
+
+1. **`decision_approved` 阻塞机制** —— 本模块**不做选品决策**，只做"把已决策的产品规格化"。未由人确认就往下跑 = 让 Agent 替你做商业决策
+2. **主卖点必须唯一** —— 两个并列等于零个。主卖点决定主图打什么字、视频开头放什么镜头
+3. **SKU 四角色 + 价格阶梯双向检查** —— 价差过大买家不升级、过小引流款失去意义
+
+### 案例中的两个"自洽巧合"
+
+在做 01、02 的案例时，出现了两处**独立推导指向同一结果**的验证点，都保留在案例里：
+
+| 发现的巧合 | 意义 |
+|---|---|
+| 波谷检测出的价格带下界 **R$ 1.989,13** vs 定价公式反算的成本可行价 **R$ 1.989,36**，相差 **R$ 0,23** | 一条是纯数学（销量曲线），一条是纯财务（成本结构）→ 该价位同时满足市场结构与成本可行 |
+| 主推款毛利余量 **R$ 98,95** vs 拟发券面额 **R$ 100**，相差 **R$ 1,05** | 市场给的价格（2.199）与成本要求（1.989）之间的空间，刚好够发一张"缩小价格差距"的券 |
+
+> 这两个数字不是凑的，是"市场愿意给多少 + 成本需要多少"共同决定的结果。**它们出现，说明这套方法论内部是自洽的。**
+
+### 新增认知
+
+| # | 认知 | 证据 |
+|---|---|---|
+| 1 | **CR 高 ≠ 垄断** | 案例中品牌 CR3 = 74,1% 看似很高，但**前三名全是白牌** → 买家不认品牌，新店仍有空间 |
+| 2 | **要看份额与商品数的比值** | 某卖家销售额占比 8,5% 但商品数占 12% → **占位型而非效率型**，是可超越对象 |
+| 3 | **"高配"未必高毛利** | 800W 成本涨 34,8% 但售价只涨 22,7% → 高配净利率 32,3% **低于主推 36,5%** |
+| 4 | **"前期降毛利养权重"的自由度取决于余量** | 案例中 R$ 1.999 的净利率仍有 32,2%，其实没真降——因为定价本身有充足余量 |
+| 5 | **引流款低于目标毛利 ≠ 战略亏损** | 27,5% 低于 32% 目标但仍在盈亏线（临界价 R$ 1.113）之上 → 无需标注亏损与退出条件 |
+
+### 文档更新
+
+- `README.md`：Agent 全景表（7/7 完成）· 目录树（含 `scripts/`、`samples/`）· 闭环 mermaid 图（含 01/02）· 路线图 · badge → v0.3 · 合规声明增加差异登记表入口
+- `Agents/README.md`：v0.3 完成清单 + **正向契约表**（谁必须给谁什么、缺失时报什么错）
+- `docs/00`：新增分析簇模块边界 + 各模块"做什么/不做什么"
+- `docs/03`：顶部增加与 `05` 的分工说明（本文给"怎么换"，05 给"为什么不做"）
+- `docs/04` / `Templates/output_qa_checklist.md`：补 01/02 的自检段（待补）
+- `ROADMAP.md`：v0.3 标记完成，关闭技术债 #1、#4，新增 #7–#9
+- `Examples/README.md`：案例索引更新
+
+---
+
+## [v0.2] — 2026-10-13
+
+完成 **Phase 2 运营簇**：新增 06 广告优化、07 评论分析两个模块，并把整套流程闭合成环。
+
+### 新增模块
+
+#### `Agents/06_Advertising_Optimization_Agent`
+
+| 文件 | 内容 |
+|---|---|
+| `README.md` | 四类漏斗诊断表 · 健康基准线 · **盈亏线 ROAS 算法** · SOP 两条实战技巧（不暂停广告 / 改主图解 bug） |
+| `prompts/00_system.md` | 角色 + 基准线 + 漏斗判定顺序（硬规则：前段达标前禁止调出价）+ G1–G5 合规守卫 |
+| `prompts/01_funnel_diagnosis.md` | 逐广告组四步判定 → 动作清单（**强制输出"本轮明确不动的部分"**）+ 解 bug 流程 + 复测方案 |
+| `prompts/02_budget_roi_model.md` | 盈亏线核算 + ROAS 敏感性表 + 达标线差距分析 + 预算×ROI 双变量模型 + 分时段节律 |
+| `templates/input_ad_data.md` | 广告数据 + 成本结构（含数据质量门槛） |
+| `templates/output_ad_action_plan.md` | 动作清单（下游：03/04/07） |
+| `examples/powerbank_20000mah_ads.md` | 真实案例：4 个广告组覆盖全部四类症状，整体 ROAS 1,84 亏损 |
+
+**三个核心设计**：
+
+1. **漏斗判定顺序不可跳**：CTR → 加购率 → 转化率 → ROAS。**只有前段全部达标，才允许建议调整出价。**
+2. **盈亏线优先于基准线**：基准线判断"哪一环不健康"，盈亏线判断"赚不赚钱"。两者都要看——因为**漏斗全达标也可能亏钱**。
+3. **数据质量门槛**：曝光 < 1,000 拒绝分析；成本结构缺失则拒绝输出任何 ROI 结论。
+
+#### `Agents/07_Review_Analysis_Agent`
+
+| 文件 | 内容 |
+|---|---|
+| `README.md` | 八类差评归因 · **误解型为何单独拎出来** · 三类回流（详情页修补 / 参数红线 / 卖点排序）· 合规边界 |
+| `prompts/00_system.md` | 角色 + 八类归因定义 + 误解型判定标准（"描述无误仍不满 = 描述的问题"）+ C1–C5 合规守卫 |
+| `prompts/01_classify_and_attribute.md` | 好评 5 维度 + 差评八类归因 + 卖点频次×情感强度排序 + 竞品对比 + SOP 七问 |
+| `prompts/02_misunderstanding_detector.md` | **误解型判定三分类**（缺失说明 / 说明不醒目 / 买家未阅读）+ 详情页修补文案 + 参数红线 |
+| `templates/input_review_batch.md` | 评论批量导入（含样本量门槛 ≥ 20） |
+| `templates/output_review_insights.md` | 评论洞察报告（下游：03/04） |
+| `examples/electric_scooter_reviews.md` | 真实案例：128 条评论，**可修复差评 84,6%**，误解型占 38,5% |
+
+**三个核心设计**：
+
+1. **误解型差评单独拎出来**：它是唯一一类"改一句话就能消除"的差评——成本接近零、改完立即生效，ROI 最高。
+2. **判定三分类**：缺失说明 → 新增条目；说明不醒目 → 前置；买家未阅读 → **换成图**（文字会被跳过，图不会）。
+3. **配件类误解必须用图**：2 条配件差评都因买家未读参数表——补发配件是错的，正确动作是包装清单图标注"不含什么"。
+
+### 新增闭环案例
+
+#### `Examples/03_Closed_Loop/`
+
+演示 SOP 第三章"数据复盘 → 反过来优化前面四个环节"的完整机制：
+
+- **广告侧回流**（Power Bank）：06 诊断 → 定位瓶颈是转化率而非点击率 → 干预 → 7 天复测 → **净贡献 −R$ 235,56 → +R$ 83,90**
+- **评论侧回流**（Electric Scooter）：07 诊断 → 84,6% 差评可修 → 回流 03/04 → 14–30 天复测
+- **反直觉的坑**：修 CTR 最差的组 → 亏损扩大到 −R$ 335,26；放大曝光 → 同比例放大亏损
+- **复测指标选择原则**：要选"改动能控制"的指标（广告看 ROAS，文案看误解型占比，都不看总销量）
+
+### 新增设计机制
+
+| 机制 | 说明 |
+|---|---|
+| **盈亏线 ROAS** | 分母减去佣金/广告/退货/毛利四项百分比；`ROAS < 盈亏线` 即每单亏钱 |
+| **达标线 vs 盈亏线** | 显式指出"定价预留广告成本 7.5% 对应 ROAS 13,33，而实际投放常见 3–8"的差距 |
+| **漏斗判定顺序为硬规则** | 前段未达标就调出价 = 违规建议，Prompt 必须拒绝 |
+| **"本轮明确不动的部分"** | 06 强制输出项——防止修 A 环节时顺手改坏 B 环节 |
+| **误解型三分类** | 把"想消除差评"的诉求，转换成"补说明 / 前置 / 换成图"三个可执行动作 |
+| **复测指标可归因** | 选改动能控制的指标：广告看 ROAS，文案看误解型占比 |
+
+### 文档更新
+
+- `README.md`：Agent 全景表更新（5 个已完成）· 目录树 · 闭环 mermaid 图 · 路线图
+- `Agents/README.md`：拆分 v0.1/v0.2 已完成清单 + 新增**回流契约**表
+- `docs/04_Result_Checklist.md`：新增 F（06）/ G（07）/ H（闭环）三段自检
+- `Templates/output_qa_checklist.md`：同步新增 F/G/H 段
+- `Examples/README.md`：新增闭环案例索引 + 五款产品覆盖表（现每款被至少两个模块分析过）
+- `ROADMAP.md`：v0.1/v0.2 标记完成，新增技术债第 5、6 项
+
+### 合规处理（延续 v0.1 原则）
+
+07 模块涉及 SOP 3.7 的差评处理流程，其中以下动作**未搬运**：
+
+| SOP 原始表述 | 处理 |
+|---|---|
+| 联系客户删差评，说删了会很快退款并给补偿 | ❌ 移除（以利益诱导删评） |
+| 产品有虚标的话可以说是说明书打包错了 | ❌ 移除（以不实理由解释参数不符） |
+| 先给差评点举报，有机会消除差评 | ⚠️ 保留"单条明显违规评论可正常申诉"，移除"组织性举报" |
+| **反向优化详情页、客服话术或产品** | ✅ **保留并强化为 07 的核心输出** |
+
+详见 [`docs/03_Compliance_Guard.md`](./docs/03_Compliance_Guard.md)。
+
+### 已知问题
+
+| # | 问题 | 状态 |
+|---|---|---|
+| 7 | 06/07 的输入依赖手工填表（广告数据 / 评论数据需人工导出） | V2 接入 API 后消除 |
+| 8 | 复盘数据无法自动回流，`iterate` 需人工粘贴 | v1.0 串联后消除 |
+
+---
+
+## [v0.1] — 2026-10-13
+
+首个版本。完成 **Phase 1** 三个创意簇 Agent。
+
+### 新增
+
+**核心模块（Phase 1）**
+
+| 模块 | 内容 |
+|---|---|
+| `Agents/03_Listing_Creative_Agent` | 关键词七类分词 · 标题五段公式 · 详情页 7 段 · 卖点分层 · 参数一致性校验 |
+| `Agents/04_Product_Image_Agent` | 9 图内容规划 · 逐图出图 Prompt · 负面 Prompt 库 · 图片合规守卫 |
+| `Agents/05_Product_Video_Agent` | 15s/30s 双版本脚本 · 分镜表 · AI 视频 Prompt · 配音稿 · 字幕 · 静音可读性检查 |
+
+**模块占位说明（Phase 2）**
+
+`01 Market Research` · `02 Product Strategy` · `06 Advertising Optimization` · `07 Review Analysis`
+
+**方法论文档**
+
+| 文件 | 内容 |
+|---|---|
+| `docs/00_Architecture_SOP_to_Agent.md` | SOP 38 页 → 7 个 Agent 的完整拆解表（含三级分级法） |
+| `docs/01_Prompt_Design_Guide.md` | Prompt 五要素规范 + 四条硬规则 + 输出语言策略 |
+| `docs/02_Platform_Output_Spec.md` | Shopee / ML / Amazon / TikTok Shop / Shopify 字段硬指标 |
+| `docs/03_Compliance_Guard.md` | 合规红线 + 灰产动作改写对照表 + 卖点真实化映射表 |
+| `docs/04_Result_Checklist.md` | 六段式交付自检清单 |
+
+**模板库**（顶层 `Templates/`）
+
+`product_brief_template.md`（模块间通信契约）· `keyword_analysis_template.md` · `cost_pricing_template.md`（含可验算的定价公式）· `output_qa_checklist.md`（可打印版）
+
+**案例库**
+
+| 案例 | 覆盖模块 | 重点 |
+|---|---|---|
+| `Examples/01_Patinete_Eletrico_500W` | 03 → 04 → 05 | 端到端串联 · 跨平台 120→60 字符压缩 · 跨模块一致性校验 |
+| `Examples/02_Thermal_Bag` | 03（iterate） | 广告数据诊断 → 最小改动回改闭环 |
+| `Agents/03.../examples/powerbank_20000mah.md` | 03 | 评论反向修复 Listing |
+| `Agents/04.../examples/pet_carrier.md` | 04 | ML 与 Shopee 主图规范冲突处理 |
+| `Agents/05.../examples/air_fryer.md` | 05 | 钩子从差评来 · 静音可读性 |
+
+### 结构变更
+
+**Agent 编号重排。** 原始规划（来自制作说明）为：
+
+```
+01 Market Research → 02 Product Strategy → 03 Listing Creative
+→ 04 Advertising → 05 Review → 06 Product Video
+```
+
+v0.1 改为按**工作簇**编号：
+
+```
+03 Listing Creative ─┐
+04 Product Image     ├─ 创意簇（文案 → 图 → 视频，天然串联）
+05 Product Video     ┘
+
+06 Advertising ─┐
+07 Review      ─┴─ 运营簇（广告 → 评论）
+```
+
+**调整理由**：让天然串联的模块编号连续，便于引用；创意簇与运营簇在依赖关系上互不交叉。
+**影响**：`Product Video` 从 `06` 变为 `05`；`Advertising` 从 `04` 变为 `06`；`Review` 从 `05` 变为 `07`；新增 `04 Product Image`（原规划中未独立编号）。
 
 ### 新增设计机制
 
