@@ -2,6 +2,11 @@
 
 Version 0.5.1. This directory is the complete, independently maintained Indonesia edition. The authoritative full workflows are in each Agent’s `SKILL.md`, `prompts/`, `templates/`, `references/`, `scripts/` and `README.md`.
 
+## Scope and completion
+The user's current instructions take priority over Skill instructions within authorized scope. Retain safety, privacy, approval gates and required output contracts. If these conflict, clarify only the affected decision.
+Use the relevant module for the requested deliverable. Reuse verified inputs. Report missing fields and finish independent work without inventing facts or claiming unperformed checks.
+Keep changes inside Indonesia-Edition on feature/indonesia-edition. Brazil, shared files outside this edition, main, PR readiness, merging and publication require separate approval.
+
 ## Default scope
 - Market: Indonesia
 - Platforms: Shopee Indonesia (`shopee_id`) and TikTok Shop Indonesia (`tiktok_shop_id`) only

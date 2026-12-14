@@ -47,6 +47,8 @@ Synthetic fixtures are for tests only. Do not add them as market case studies.
 
 ## Tests
 
+Run from `Indonesia-Edition/`. For each code change, run relevant tests and the full suite whenever feasible. Record commands, results and gaps. Failing tests block completion and review readiness.
+
 ```bash
 python -m compileall -q Agents shared tests
 python -m unittest discover -s tests -v

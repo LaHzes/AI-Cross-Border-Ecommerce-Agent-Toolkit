@@ -1,6 +1,6 @@
 # Regression Tests · Indonesia Edition
 
-Run from the repository root:
+Run both commands from `Indonesia-Edition/` in the fork (the directory containing `Agents/`, `shared/` and `tests/`).
 
 ```bash
 python -m compileall -q Agents shared tests
