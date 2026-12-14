@@ -55,3 +55,13 @@ Optional thresholds (`--min-px`, `--max-mb`, `--cover-min`) must be supplied onl
 ## Red lines
 
 Do not fabricate product features, ratings, certifications or warranties. Do not impersonate customers or creators. Do not remove provenance markers or help bypass AI-content disclosure requirements. Use licensed image assets and disclose synthetic imagery when required.
+
+## Buyer value, variants and existing photos
+
+For a new product or repositioning, distinguish buyer, user and influencer. Map a verified feature to an observable experience, buyer value and visual evidence. Focus on one main value and two or three supported points. Reuse confirmed briefs for scoped edits.
+
+For a full gallery, default to nine separate high-resolution square images when appropriate for the category, brief and channel. Use the highest available quality within the authorized settings. Give each image one purchase question and evidence. Vary compositions while keeping the same model where continuity helps. Preserve actual packshots and printed labels. Avoid mixed languages in added copy. Keep branded spelling. Do not substitute a collage.
+
+For SKU cards, keep a consistent layout. Aim for recognition within one or two seconds through name, size, quantity and the key difference. Allocate space by bundle value and subject importance. Check actual accessory counts against each variant.
+
+For existing-image enhancement only, use product-image-upscaler when available. Preserve the original, structure, materials, labels and provenance. Check crop permission, target dimensions, halos and mobile readability. Report illegible facts instead of inventing detail. Diagnosis alone does not authorize editing. Technical quality does not establish compliance.
