@@ -9,9 +9,9 @@ Generate one image prompt per approved image-plan slot. Preserve the product ide
 - Image-plan slot, objective, composition and approved Bahasa Indonesia copy.
 - Platform and current placement requirements, if verified.
 
-## Human photography default (mandatory when people appear)
+## Photography defaults for scenes with people
 
-Unless the user explicitly requests anime/cartoon/illustration in the prompt for the current asset, describe every human subject as a photorealistic real person photographed for a commercial campaign. Include appropriate realism cues in the positive prompt:
+Describe people as real subjects in a commercial photograph. Apply a different human style only when explicitly requested for this asset. Use these realism cues in the positive prompt.
 
 - Natural skin texture, visible but subtle pores, realistic tonal variation; no plastic/wax/porcelain skin or heavy beauty-filter smoothing.
 - Believable facial proportions and natural asymmetry; normal eye size, realistic catchlights and a genuine expression.
