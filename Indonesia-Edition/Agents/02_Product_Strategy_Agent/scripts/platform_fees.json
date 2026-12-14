@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "updated": "2026-12-04",
+    "market": "Indonesia",
+    "currency": "IDR",
+    "locale": "id-ID",
+    "note": "只保留 Shopee Indonesia 与 TikTok Shop Indonesia。平台百分比费率必须从当前 Seller Center 按店铺身份、类目和项目核对；未知值保持 null，脚本会要求显式输入，不会回退到巴西费率。",
+    "conventions": {
+      "commission_pct": "平台类目/卖家类型对应的管理费率；必须使用当前 Seller Center 的实际值",
+      "fixed_fee": "每笔已完成订单的固定费用（如适用）；通过 units_per_order 分摊到单件 SKU",
+      "extra_pct": "平台活动、免运或其他服务的额外百分比，按实际账户账单输入",
+      "creator_commission_pct": "TikTok Shop 达人/联盟佣金，独立于平台费用；无达人合作时可显式输入 0",
+      "return_pct": "卖家自定义退货/退款损耗预留，不是平台费",
+      "tax_pct": "按卖家主体与商品适用的实际税务口径输入；不得默认假定为 0",
+      "ad_pct": "卖家设定的广告成本率，不是平台费"
+    }
+  },
+  "shopee_id": {
+    "label": "Shopee Indonesia",
+    "currency": "IDR",
+    "currency_symbol": "Rp",
+    "locale": "id-ID",
+    "commission_pct": null,
+    "commission_pct_options": [10.0, 9.5, 9.0, 8.25, 6.75, 6.5, 5.25, 4.25, 2.5],
+    "commission_basis": "product_category_and_seller_type",
+    "fixed_fee": 1250,
+    "fixed_fee_unit": "completed_order",
+    "return_pct": 0.0,
+    "ad_pct": 0.0,
+    "tax_pct": null,
+    "extra_pct": 0.0,
+    "creator_commission_pct": 0.0,
+    "target_margin_pct": 32.0,
+    "sources": [
+      "Shopee Indonesia Terms of Service, section 19.2–19.4; accessed 2026-12-04: https://help.shopee.co.id/portal/4/article/71187",
+      "The published management-fee options are category dependent (10%, 9.5%, 9%, 8.25%, 6.75%, 6.5%, 5.25%, 4.25%, 2.5%); choose the exact category rate from Seller Center.",
+      "Order processing fee: Rp 1,250 per completed transaction. Non-Star sellers whose first product was uploaded before 2026-08-01 may have a lifetime first-50-order exemption; confirm account eligibility."
+    ],
+    "notes": [
+      "commission_pct is intentionally null: category and seller status determine the applicable rate. Pass --commission with the exact Seller Center rate.",
+      "The fixed order fee is Rp 1,250 per completed transaction, not per product unit. Use --units-per-order to allocate it when an order contains multiple units of the same SKU.",
+      "Tax is intentionally required. Pass --tax 0 only if the seller confirms no tax allocation applies to this model.",
+      "Pre-order service fees and other opt-in services are not included; add them to --extra-pct from the actual account statement."
+    ]
+  },
+  "tiktok_shop_id": {
+    "label": "TikTok Shop Indonesia (TikTok Shop by Tokopedia)",
+    "currency": "IDR",
+    "currency_symbol": "Rp",
+    "locale": "id-ID",
+    "commission_pct": null,
+    "fixed_fee": null,
+    "fixed_fee_unit": "completed_order",
+    "return_pct": 0.0,
+    "ad_pct": 0.0,
+    "tax_pct": null,
+    "extra_pct": 0.0,
+    "creator_commission_pct": 0.0,
+    "target_margin_pct": 32.0,
+    "sources": [
+      "TikTok Shop Academy Indonesia, Seller Terms updated 2026-02-09: https://seller-id.tiktok.com/university/article/agreement?identity=1&knowledge_id=10001020"
+    ],
+    "notes": [
+      "Platform commission and fixed/service fees are not hard-coded because the applicable account/category rate was not verified from an authoritative public rate card. Pass --commission and --fixed-fee from Seller Center; use --fixed-fee 0 only when the account confirms no fixed fee.",
+      "Creator/Affiliate Commission is a separate cost. Pass --creator-commission from the actual collaboration or affiliate plan; do not merge it into platform commission.",
+      "Tax is intentionally required. Pass --tax 0 only if the seller confirms no tax allocation applies to this model."
+    ]
+  }
+}
