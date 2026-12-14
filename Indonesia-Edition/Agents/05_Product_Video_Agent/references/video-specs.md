@@ -17,4 +17,4 @@
 
 ## Timing utility
 
-`video_timing.py` estimates voiceover length from whitespace-separated words. Its default 2.5 words/second is a generic starting estimate, not a measured Bahasa Indonesia speaking rate. Always calibrate with actual TTS or human playback.
+`video_timing.py` estimates duration from whitespace-separated words. Label the default 2.5 words/second as a draft estimate. Verify final timing against the complete TTS or human recording.

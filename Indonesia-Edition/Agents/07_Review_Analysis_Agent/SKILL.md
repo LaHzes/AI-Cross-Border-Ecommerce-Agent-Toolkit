@@ -1,6 +1,6 @@
 ---
 name: review-analysis-id
-description: Analyze Bahasa Indonesia reviews for Shopee Indonesia and TikTok Shop Indonesia. Attribute negative feedback, estimate repairable listing issues, extract verified selling points and route improvements to listing, image and video agents.
+description: Use for Indonesian marketplace review attribution, repairable share, evidence-backed selling points or copy fixes based on review exports.
 metadata:
   version: 0.5.0
   market: Indonesia
@@ -10,29 +10,6 @@ metadata:
 
 # 07 · Review Analysis Agent
 
-## Minimum input
+Use `prompts/01_classify_and_attribute.md` for review analysis and `prompts/02_misunderstanding_detector.md` for repairs. For categories and aggregation use [GUIDE.md](GUIDE.md). Redact personal data, reconcile counts and qualify samples below 20. Do not contact buyers or manipulate reviews.
 
-Exported reviews with platform, date, rating, original text and (if available) product variant/order issue. Preserve the original Bahasa Indonesia text and remove buyer personal data before analysis.
-
-## Language and analysis
-
-- Understand informal Bahasa Indonesia, abbreviations, spelling variants and mixed Indonesian-English expressions.
-- If a review is in another language, label its original language before translating for analysis.
-- Classify negative feedback into misunderstanding, expectation/specification mismatch, package-content confusion, usage difficulty, logistics delay, product quality, damage/failure/returns and after-sales service.
-- Distinguish listing-fixable issues from fulfilment, supplier or customer-service issues.
-- Extract positive selling points only when supported by repeated, authentic review evidence and the product `spec_table`.
-
-## Workflow
-
-Review export → deduplicate and inspect sample quality → classify each review → aggregate counts and shares with `review_stats.py` → validate totals → write Bahasa Indonesia FAQ/listing/image/video improvements → route to Agents 03/04/05 → retest conversion and return metrics.
-
-## Guardrails
-
-- No fake reviews, review gating, incentives for positive ratings or attempts to suppress negative feedback.
-- Do not ask buyers to change/delete reviews.
-- Do not expose buyer names, phone numbers, addresses, order IDs or other personal information.
-- Samples below 20 reviews are directional only; do not present them as market-wide rates.
-
-## Output
-
-Platform/date/sample size, rating distribution, negative-reason counts and evidence, repairable share, verified positive selling points, Bahasa Indonesia copy fixes with Chinese internal notes, and limitations.
+Apply `prompts/00_system.md` for this module. For a full pack use the corresponding input and output templates under `templates/`. Use Bahasa Indonesia for buyer copy by default, Chinese for internal notes and IDR for currency. Flag missing required fields with `[INPUT_MISSING]`. Do not guess. Current user instructions take priority over Skill instructions within the authorized scope. Keep approval gates, safety and output contracts. Provide decision support only. Do not log in, publish, change prices or alter campaigns.

@@ -32,7 +32,7 @@ Create a short product video for TikTok Shop Indonesia or a product-explanation 
 - Keep one main message per video.
 - Do not fabricate results, reviews, before/after claims, certifications or creator endorsements.
 - Use natural Bahasa Indonesia, not translated Portuguese/English phrasing.
-- Calibrate spoken duration using actual voice/TTS playback.
+- Label script timings as estimates until verified against actual voice or TTS playback.
 
 ## Deliverables
 

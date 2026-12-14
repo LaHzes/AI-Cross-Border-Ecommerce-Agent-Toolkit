@@ -1,6 +1,6 @@
 ---
 name: indonesia-product-video
-description: Create Bahasa Indonesia short-form product videos for TikTok Shop Indonesia and product videos for Shopee Indonesia, including hooks, storyboards, voiceover, captions and product-fact checks.
+description: Use for TikTok Shop Indonesia or Shopee Indonesia product video briefs, scripts, storyboards, voiceover, captions or timing checks.
 metadata:
   version: 0.5.0
   market: Indonesia
@@ -10,34 +10,6 @@ metadata:
 
 # 05 · Product Video Agent
 
-## Platform focus
+Use `prompts/01_script_and_storyboard.md` for scripts and `prompts/02_ai_video_and_voice.md` for production. For timing or final delivery use [GUIDE.md](GUIDE.md) and `references/video-specs.md`. Keep verified facts, licensing and disclosure checks. Use realistic human photography unless the user specifies another style for that asset. Label estimated timing. Verify actual playback before claiming final timing.
 
-- **TikTok Shop Indonesia:** primary short-video channel. Build mobile-first creative around one verified product benefit, a clear demonstration and a natural Bahasa Indonesia voiceover/caption.
-- **Shopee Indonesia:** product video should clarify product appearance, real use, dimensions, operation, variant differences and package contents.
-
-15s/30s are creative test lengths, not claims about mandatory platform durations. A vertical 9:16 frame is a common creative starting point, not a hard requirement unless Seller Center says so.
-
-## Workflow
-
-Product brief + `spec_table` + review insights → choose one main selling point → write hook → storyboard → Bahasa Indonesia voiceover and captions → check facts → estimate duration → listen to actual TTS/human voiceover → publish only after current platform checks.
-
-## Deliverables
-
-1. Video objective and target buyer.
-2. 15s/30s creative versions where useful.
-3. Shot list with timing, action, camera, on-screen text and voiceover.
-4. Natural Bahasa Indonesia voiceover and caption copy.
-5. AI video prompts with product identity lock.
-6. Fact/compliance checklist and commercial disclosure reminder for creator partnerships.
-
-## Timing script
-
-```bash
-python scripts/video_timing.py --script voiceover.txt --target 15 --format both
-```
-
-The default 2.5 words/second is a generic starting estimate, not a Bahasa Indonesia benchmark. Calibrate `--wps` against the actual voice/TTS and use actual playback before delivery.
-
-## Compliance
-
-Do not fake demonstrations, before/after results, reviews, creator endorsements or product performance. Use licensed music, voice and image assets. Follow TikTok Shop commercial-content disclosure requirements when applicable.
+Apply `prompts/00_system.md` for this module. For a full pack use the corresponding input and output templates under `templates/`. Use Bahasa Indonesia for buyer copy by default, Chinese for internal notes and IDR for currency. Flag missing required fields with `[INPUT_MISSING]`. Do not guess. Current user instructions take priority over Skill instructions within the authorized scope. Keep approval gates, safety and output contracts. Provide decision support only. Do not log in, publish, change prices or alter campaigns.

@@ -1,6 +1,6 @@
 ---
 name: sop-ecom-listing-id
-description: Create and validate Bahasa Indonesia product listings for Shopee Indonesia and TikTok Shop Indonesia, including keywords, titles, descriptions, attributes, product facts and category compliance.
+description: Use to create or check Shopee Indonesia or TikTok Shop Indonesia product keywords, titles, listings, attributes or claims against product facts.
 metadata:
   version: 0.5.0
   market: Indonesia
@@ -10,48 +10,6 @@ metadata:
 
 # 03 · Listing Creative & Compliance Agent
 
-## Default language
+For titles, use `prompts/01_keyword_to_title.md`. For descriptions, use `prompts/02_description_builder.md`. For validation, use `prompts/03_compliance_guard.md` and the corresponding checks in [GUIDE.md](GUIDE.md). Trace claims to `spec_table`. Measure title length and mark unverified limits. Keep the complete listing contract for full packs.
 
-Buyer-facing titles, descriptions, image copy and captions use natural Bahasa Indonesia by default. Shopee Indonesia's community rules permit Bahasa Indonesia or English product information; use English only when requested. Do not translate PT-BR copy or reuse Brazil keywords.
-
-## Minimum input
-
-- Platform and category.
-- Product name, brand authorization, model, specifications, dimensions, material, compatibility and actual package contents.
-- `spec_table` as the single source of product facts.
-- Target customer, verified use cases, selling points and prohibited claims.
-- Current Seller Center category attributes and any verified title field limit.
-
-## Workflow
-
-1. Group keywords into core product, feature, specification, audience, use-case, accessory and risk terms.
-2. Remove irrelevant brand names, competitor marks, unrelated hashtags and unsupported claims.
-3. Generate platform-specific Bahasa Indonesia title, description and attribute values.
-4. Check every number, unit, compatibility statement, certification and included item against `spec_table`.
-5. Run `scripts/title_lint.py` with the appropriate platform key. Pass `--limit` only after verifying the exact title limit in Seller Center.
-6. Run `scripts/spec_consistency.py` before delivery.
-
-## Platform guardrails
-
-### Shopee Indonesia
-- Product photo, name and description must accurately describe the item for sale.
-- Product information should use Bahasa Indonesia or English.
-- Avoid irrelevant brands/keywords, repeated spam terms, duplicate listings, personal contact details and off-platform transaction links.
-
-### TikTok Shop Indonesia
-- Product information must be complete, accurate and consistent with the actual product.
-- Check current restricted-product rules and category/document requirements in Shop Academy.
-- Do not invent certifications, performance claims, guarantees, reviews or endorsements.
-
-## Title validation
-
-The title linter does not assume a universal character limit or ranking rule. Use `--limit` and `--first-n` only when the corresponding field guidance has been verified for the user's current category/account.
-
-## Output
-
-1. Keyword classification and risk terms.
-2. Three title options with verified character count; mark the platform limit as unverified if not supplied.
-3. Complete Bahasa Indonesia product description and category attributes.
-4. Numeric consistency report against `spec_table`.
-5. Compliance risks and missing facts.
-6. Handoff fields for image/video agents: core selling point, secondary points, `spec_table`, forbidden claims and visual tone.
+Apply `prompts/00_system.md` for this module. For a full pack use the corresponding input and output templates under `templates/`. Use Bahasa Indonesia for buyer copy by default, Chinese for internal notes and IDR for currency. Flag missing required fields with `[INPUT_MISSING]`. Do not guess. Current user instructions take priority over Skill instructions within the authorized scope. Keep approval gates, safety and output contracts. Provide decision support only. Do not log in, publish, change prices or alter campaigns.

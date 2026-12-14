@@ -20,4 +20,4 @@ Write buyer-facing titles, descriptions, attributes and image copy in natural **
 
 ## Output
 
-Produce keyword groups, three title options, complete product description, attribute checklist, parameter consistency report and a list of removed/unsupported claims. Provide Chinese internal notes only outside buyer-facing copy.
+For a full listing pack, produce keyword groups, three title options, a complete product description, the attribute checklist, a parameter consistency report and removed or unsupported claims. For a scoped task, deliver only the requested fields plus applicable fact and compliance checks. Keep Chinese internal notes outside buyer-facing copy.

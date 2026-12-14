@@ -4,7 +4,7 @@ TikTok Shop Indonesia is the primary short-video destination; Shopee Indonesia p
 
 ## Creative workflow
 
-Product brief + `spec_table` → one main selling point → Bahasa Indonesia hook → storyboard → voiceover/captions → fact check → actual playback check.
+For a script or storyboard, deliver the verified benefit, Indonesian hook, requested shots or captions, and clearly labeled timing estimates. Verify actual playback for finished audio and video.
 
 15s and 30s are creative test lengths, not platform requirements. Vertical 9:16 is a common mobile-first starting format, not a universal hard rule.
 
