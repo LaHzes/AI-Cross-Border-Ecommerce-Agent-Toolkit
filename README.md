@@ -53,7 +53,8 @@ SOP 章节与 Agent 模块的逐条对应关系见 [`docs/00_Architecture_SOP_to
 | 04 | [Product Image Agent](./Agents/04_Product_Image_Agent/) | 主图与详情图 | 9 图规划 → 出图 Prompt → **像素级合规校验** · Skill 化 | ✅ v0.4 |
 | 05 | [Product Video Agent](./Agents/05_Product_Video_Agent/) | 短视频生成 | 脚本 → 分镜 → AI 视频 Prompt → 配音字幕 | ✅ v0.4 |
 | 06 | [Advertising Optimization Agent](./Agents/06_Advertising_Optimization_Agent/) | 广告优化 | 四类漏斗诊断 + 盈亏线核算 + **P0/P1/P2 分级动作** · Skill 化 | ✅ v0.4 |
-| 07 | [Review Analysis Agent](./Agents/07_Review_Analysis_Agent/) | 评论分析 | 八类归因 + 误解型识别 → 详情页修补建议 | ✅ v0.4 |\n| **08** | [Muse Video Director](./Agents/08_Muse_Video_Director/) | 通用视频导演 | 创意拆解 → 逐镜头 Prompt → 连续性 → 人物一致性 → QA / 迭代 | 🆕 |
+| 07 | [Review Analysis Agent](./Agents/07_Review_Analysis_Agent/) | 评论分析 | 八类归因 + 误解型识别 → 详情页修补建议 | ✅ v0.4 |
+| **08** | [Muse Video Director](./Agents/08_Muse_Video_Director/) | 通用视频导演 | 创意拆解 → 逐镜头 Prompt → 连续性 → 人物一致性 → QA / 迭代 | 🆕 |
 
 > **这七个模块构成一条完整链路，而且是闭环的**：
 >
@@ -164,7 +165,10 @@ AI-Cross-Border-Ecommerce-Agent-Toolkit/
 │   │   ├── prompts/    00_system · 01_script_and_storyboard · 02_ai_video_and_voice
 │   │   ├── templates/  input_video_brief · output_video_pack
 │   │   └── examples/   air_fryer.md + narration_airfryer.txt
-│   ├── 08_Muse_Video_Director/               🆕 通用视频导演层\n│   │   ├── SKILL.md + references/（QA / 连续性 / 人物一致性 / 案例库）\n│   │   └── templates/（Brief / Output Pack）\n│   ├── 06_Advertising_Optimization_Agent/     ✅ v0.4 Skill 化
+│   ├── 08_Muse_Video_Director/               🆕 通用视频导演层
+│   │   ├── SKILL.md + references/（QA / 连续性 / 人物一致性 / 案例库）
+│   │   └── templates/（Brief / Output Pack）
+│   ├── 06_Advertising_Optimization_Agent/     ✅ v0.4 Skill 化
 │   │   ├── SKILL.md    Agent 直接调用入口 ⭐
 │   │   ├── references/ metrics · diagnosis · playbooks · actions ⭐
 │   │   ├── scripts/    ad_metrics（盈亏线/可承受CPC/P0-P2分级，纯标准库）⭐
