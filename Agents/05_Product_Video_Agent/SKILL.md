@@ -64,3 +64,15 @@ PT-BR 口播 **2.5 词/秒**（≈150 词/分钟）是经验中值：
 
 - 本 Skill **不负责渲染**（交给 AI 视频工具/剪辑软件）与 BGM 版权采购
 - 只产出：脚本、分镜表、Prompt、配音稿、字幕
+
+
+## 通用导演引擎（08 Muse Video Director）
+
+本模块不再单独维护通用导演方法。完成产品事实、目标市场、平台和口播脚本核验后，将 Brief 交给 [08 Muse Video Director](../08_Muse_Video_Director/) 输出镜头表、连续性账本和逐镜头 Prompt。
+
+05 必须保留最终业务验收：
+- 参数必须来自 `spec_table`，不得由导演模块补造。
+- 买家可见文本必须符合 `target_market` 母语要求。
+- 时长与字幕仍运行 `scripts/video_timing.py`。
+- `forbidden_words`、`usage_scope_confirmed`、平台规格和合规守卫仍由 05 检查。
+- 08 的导演 QA 通过不代表电商合规通过。
