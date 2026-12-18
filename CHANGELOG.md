@@ -4,6 +4,23 @@
 
 ---
 
+## [Unreleased] — 2026-12-18
+
+新增 **08 Muse Video Director**，采用三层来源架构：
+- 核心：muse-video-prompt，负责通用导演工作流、单镜头契约、连续性账本、QA 与单变量迭代。
+- 案例：awesome-muse-prompts，作为只读案例参考库，提取可迁移结构，不照搬案例事实。
+- 补充：muse-video-keep-face-workflow，作为按需启用的人物一致性专项，不覆盖通用镜头规则。
+
+建立 05 Product Video Agent → 08 Muse Video Director 的交接关系：05 保留产品事实、市场语言、平台规范、口播/字幕时长与电商合规；08 负责镜头设计和逐镜头 Prompt。08 导演 QA 不替代 05 业务验收。
+
+新增模块文件：
+- Agents/08_Muse_Video_Director/SKILL.md
+- references/qa-rubric.md、continuity-ledger.md、face-consistency.md、case-library.md
+- templates/video-brief.md、output-video-pack.md
+
+本次变更在独立分支中进行，尚未合并到 main。
+
+
 ## [v0.3] — 2026-10-13
 
 补齐 **分析簇（前置链路）**：01 市场分析、02 产品策略。**7 个 Agent 模块全部完成。**
