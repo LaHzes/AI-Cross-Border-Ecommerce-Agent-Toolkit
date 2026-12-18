@@ -1,6 +1,6 @@
 # Agents · 模块索引
 
-7 个 Agent 模块，统一结构：
+8 个 Agent 模块，统一结构：
 
 ```text
 <NN>_<Name>_Agent/
@@ -29,14 +29,14 @@
 | **06** | **Advertising Optimization Agent** | 四类漏斗诊断（曝光→点击→加购→转化）+ 盈亏线核算 + 预算/ROI 模型 | 广告数据 + 成本结构 | [→](./06_Advertising_Optimization_Agent/) |
 | **07** | **Review Analysis Agent** | 好评/差评分类 → 八类归因 → 误解型识别 → 详情页修补建议 | 评论数据 + `spec_table` | [→](./07_Review_Analysis_Agent/) |
 
-### v0.3 · 分析簇（前置链路）
+### v0.4 · 通用视频导演层\n\n| 编号 | 模块 | 职责 | 依赖 | 目录 |\n|---|---|---|---|---|\n| **08** | **Muse Video Director** | 通用 AI 视频导演：创意拆解、逐镜头 Prompt、连续性账本、人物一致性专项、QA 与迭代 | 05 提供电商业务约束（电商视频时） | [→](./08_Muse_Video_Director/) |\n\n### v0.3 · 分析簇（前置链路）
 
 | 编号 | 模块 | 职责 | 依赖 | 目录 |
 |---|---|---|---|---|
 | **01** | **Market Research Agent** | 类目前置判断 / 容量 / 集中度 / 价格带（含波谷检测）/ 配置组合 · **带数据解析与指标计算脚本** | 类目导出数据 + 公司资源 + 成本结构 | [→](./01_Market_Research_Agent/) |
 | **02** | **Product Strategy Agent** | 产品定位 / 核心配置 / 主推卖点收敛 / 风险规避 / 定价模型 / SKU 四角色结构 | **01** + `decision_approved` | [→](./02_Product_Strategy_Agent/) |
 
-✅ **7 个模块全部完成。**
+✅ 原有 7 个业务 Agent 保持不变；新增 08 作为通用导演层。
 
 ---
 
@@ -55,7 +55,7 @@ v0.1 按**工作簇**重排为 `03-04-05`（创意簇：文案→图→视频）
                                                     │
                               ┌─────────────────────┼─────────────────────┐
                               ▼                     ▼                     ▼
-                     04 Product Image      05 Product Video        上架 → 平台运行
+                     04 Product Image      05 Product Video ──► 08 Muse Video Director\n                                                  （通用导演 / Prompt）
                                                                         │
                                           ┌─────────────────────────────┴──────────┐
                                           ▼                                        ▼
