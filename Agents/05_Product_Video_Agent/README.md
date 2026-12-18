@@ -125,3 +125,12 @@ SOP 没有直接讲视频钩子，但 SOP 1.6 讲了一件事：**评论是最�
 ---
 
 **返回**：[Agents 索引](../README.md) · **上游**：[03 Listing Creative](../03_Listing_Creative_Agent/) · [04 Product Image](../04_Product_Image_Agent/) · **文档**：[平台字段规范](../../docs/02_Platform_Output_Spec.md) · [合规红线](../../docs/03_Compliance_Guard.md)
+
+
+---
+
+## 九、通用导演引擎（08）
+
+通用镜头设计与逐镜头 Prompt 由 [08 Muse Video Director](../08_Muse_Video_Director/) 提供。本模块继续负责电商业务层：产品事实、目标市场语言、平台规格、口播时长、字幕与合规验收。
+
+交接顺序：05 先确认脚本和商品事实 → 08 编排镜头并生成独立 Prompt → 05 复核参数、语言、时长、字幕和平台合规。人物一致性只在需要时启用 08 的专项控制。
